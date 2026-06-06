@@ -1,0 +1,147 @@
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">🦋 أخصائية تغذية وعلاج طبيعي</div>
+      <h1 class="hero-title">
+        <span class="title-dr">Dr.</span>
+        <span class="title-name">آلاء جلالة</span>
+      </h1>
+      <p class="hero-subtitle">رحلتك نحو الصحة والجسم المثالي تبدأ هنا. مع د. آلاء جلالة، اكتشفي علم التغذية والعلاج الطبيعي اللي هيغير حياتك.</p>
+      <div class="hero-actions">
+        <a routerLink="/contact" class="btn-primary">📅 احجزي موعدك الآن</a>
+        <a routerLink="/about" class="btn-outline">تعرفي على الدكتورة</a>
+      </div>
+      <div class="hero-phones">
+        <span>📞 01144445635</span>
+        <span>|</span>
+        <span>📞 01210800200</span>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="image-ring ring-1"></div>
+      <div class="image-ring ring-2"></div>
+      <div class="doctor-photo">
+        <img src="assets/doctor.png" alt="د. آلاء جلالة" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo')">
+        <div class="photo-placeholder">
+          <span>🦋</span>
+          <p>د. آلاء جلالة</p>
+        </div>
+      </div>
+      <div class="floating-card card-1">⚖️ إنقاص الوزن</div>
+      <div class="floating-card card-2">💪 تشكيل الجسم</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item" *ngFor="let stat of stats">
+        <div class="stat-number">{{ stat.number }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services-section">
+  <div class="container">
+    <h2 class="section-title">خدماتنا المتميزة</h2>
+    <p class="section-subtitle">نقدم لك أحدث البروتوكولات العلمية في التغذية والعلاج الطبيعي</p>
+    <div class="services-grid">
+      <div class="service-card" *ngFor="let s of services" [style.--accent-color]="s.color">
+        <div class="service-icon">{{ s.icon }}</div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.desc }}</p>
+        <a routerLink="/services" class="service-link">اعرف أكتر ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT TEASER -->
+<section class="about-teaser">
+  <div class="container">
+    <div class="teaser-inner">
+      <div class="teaser-content">
+        <div class="teaser-badge">👩‍⚕️ من نحن</div>
+        <h2>لماذا د. آلاء جلالة؟</h2>
+        <p>د. آلاء جلالة أخصائية في التغذية العلاجية والعلاج الطبيعي بخبرة تمتد لأكثر من 8 سنوات. تؤمن بأن الصحة الحقيقية تجمع بين التغذية السليمة والحركة والعلاج الطبيعي معاً لنتائج دائمة ومستدامة.</p>
+        <ul class="teaser-list">
+          <li>✅ أخصائية تغذية علاجية معتمدة</li>
+          <li>✅ أخصائية علاج طبيعي</li>
+          <li>✅ برامج مخصصة لكل عميل</li>
+          <li>✅ متابعة مستمرة حتى تحقيق الهدف</li>
+          <li>✅ 5 فروع في مناطق مختلفة</li>
+        </ul>
+        <a routerLink="/about" class="btn-primary">اعرفي أكتر عني</a>
+      </div>
+      <div class="teaser-visual">
+        <div class="visual-card">
+          <div class="vc-icon">🎯</div>
+          <h4>هدفنا</h4>
+          <p>نتائج حقيقية ومستدامة</p>
+        </div>
+        <div class="visual-card">
+          <div class="vc-icon">🔬</div>
+          <h4>منهجنا</h4>
+          <p>أحدث البروتوكولات العلمية</p>
+        </div>
+        <div class="visual-card">
+          <div class="vc-icon">❤️</div>
+          <h4>رعايتنا</h4>
+          <p>متابعة شخصية مع كل عميل</p>
+        </div>
+        <div class="visual-card">
+          <div class="vc-icon">🏆</div>
+          <h4>نجاحنا</h4>
+          <p>آلاف العملاء السعداء</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="container">
+    <h2 class="section-title">ماذا يقول عملاؤنا</h2>
+    <p class="section-subtitle">تجارب حقيقية من عملاء وثقوا في د. آلاء</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card" *ngFor="let t of testimonials">
+        <div class="stars">
+          <span *ngFor="let s of [1,2,3,4,5]">⭐</span>
+        </div>
+        <p class="testimonial-text">"{{ t.text }}"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">{{ t.name[0] }}</div>
+          <div>
+            <div class="author-name">{{ t.name }}</div>
+            <div class="author-branch">📍 {{ t.branch }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="container cta-inner">
+    <h2>ابدأ رحلتك الصحية اليوم 🚀</h2>
+    <p>احجز موعدك الأول وخطوتي الأولى نحو الجسم والصحة اللي بتحلمي بيهم</p>
+    <div class="cta-actions">
+      <a routerLink="/contact" class="btn-primary">📅 احجز موعد مجاني</a>
+      <a routerLink="/branches" class="btn-outline">📍 شوف الفروع</a>
+    </div>
+  </div>
+</section>

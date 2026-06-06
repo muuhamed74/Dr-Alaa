@@ -1,0 +1,191 @@
+.page-header {
+  padding: 160px 0 80px;
+  text-align: center;
+  position: relative;
+  background: var(--gradient-hero);
+  .page-header-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center bottom, rgba(224,64,251,0.2), transparent 70%);
+  }
+  .container { position: relative; z-index: 1; }
+}
+.page-title {
+  font-size: clamp(36px, 5vw, 60px); font-weight: 900; margin-bottom: 16px;
+  background: linear-gradient(135deg, #fff, var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.page-desc { color: var(--text-muted); font-size: 18px; }
+
+.branches-section { padding: 80px 0; }
+
+.branches-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 40px;
+  background: rgba(42, 0, 64, 0.5);
+  border: 1px solid rgba(123, 14, 160, 0.3);
+  border-radius: var(--radius);
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.intro-stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  .stat-big {
+    font-size: 72px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #E040FB, #FF4DD8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+  span { font-size: 20px; font-weight: 700; color: var(--text-light); }
+}
+
+.intro-phones {
+  text-align: left;
+  p { color: var(--text-muted); font-size: 14px; margin-bottom: 10px; }
+  .phones { display: flex; gap: 16px; align-items: center; font-size: 14px; color: var(--text-muted); }
+}
+
+.phone-link {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  transition: color 0.3s ease;
+  &:hover { color: white; }
+}
+
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  @media (max-width: 1024px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}
+
+.branch-card {
+  padding: 32px 28px;
+  background: rgba(42, 0, 64, 0.4);
+  border: 1px solid rgba(123, 14, 160, 0.2);
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: var(--accent);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card);
+  }
+
+  &.main-branch {
+    border-color: rgba(224, 64, 251, 0.5);
+    background: rgba(42, 0, 64, 0.7);
+    grid-column: span 1;
+  }
+}
+
+.branch-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.branch-icon {
+  font-size: 32px;
+  width: 52px;
+  height: 52px;
+  background: rgba(123, 14, 160, 0.2);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.branch-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.branch-city {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.main-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 4px 12px;
+  background: var(--accent);
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.branch-info {
+  margin-bottom: 24px;
+}
+
+.info-row {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.branch-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-call {
+  flex: 1;
+  padding: 10px;
+  background: var(--gradient-main);
+  color: white;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+
+  &:hover { transform: translateY(-2px); box-shadow: var(--shadow-glow); }
+}
+
+.btn-map {
+  flex: 1;
+  padding: 10px;
+  background: rgba(255,255,255,0.06);
+  color: var(--text-light);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+
+  &:hover { border-color: var(--accent); color: white; }
+}
+
+.book-cta {
+  padding: 80px 0;
+  text-align: center;
+  background: rgba(123, 14, 160, 0.08);
+  border-top: 1px solid rgba(123, 14, 160, 0.15);
+
+  .book-inner {
+    h2 { font-size: 36px; font-weight: 800; margin-bottom: 16px; }
+    p { color: var(--text-muted); font-size: 16px; margin-bottom: 32px; }
+  }
+}

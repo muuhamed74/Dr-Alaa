@@ -1,0 +1,106 @@
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="container">
+    <h1 class="page-title">تواصل معنا</h1>
+    <p class="page-desc">احجز موعدك الآن أو تواصل معنا لأي استفسار</p>
+  </div>
+</div>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- CONTACT INFO -->
+      <div class="contact-info">
+        <h2>معلومات التواصل</h2>
+        <p>نحن هنا لمساعدتك في رحلتك الصحية. تواصل معنا بالطريقة اللي تناسبك.</p>
+
+        <div class="info-cards">
+          <div class="info-card">
+            <div class="ic-icon">📞</div>
+            <div>
+              <h4>اتصل بنا</h4>
+              <a href="tel:01144445635">01144445635</a>
+              <a href="tel:01210800200">01210800200</a>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon">🕐</div>
+            <div>
+              <h4>مواعيد العمل</h4>
+              <p>السبت - الخميس</p>
+              <p>10 صباحاً - 9 مساءً</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon">📍</div>
+            <div>
+              <h4>فروعنا</h4>
+              <p>بنها | المهندسين | التجمع</p>
+              <p>أجهور | قويسنا</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon">📘</div>
+            <div>
+              <h4>تابعينا</h4>
+              <a href="https://www.facebook.com/lolo.louka.9" target="_blank">صفحتنا على فيسبوك</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOKING FORM -->
+      <div class="booking-form-wrapper">
+        <div class="form-card" *ngIf="!submitted()">
+          <h3>📅 احجز موعدك</h3>
+          <p>أملا البيانات وهنتواصل معاك في أقرب وقت</p>
+
+          <form (ngSubmit)="submitForm()" #f="ngForm">
+            <div class="form-group">
+              <label>الاسم الكامل *</label>
+              <input type="text" [(ngModel)]="formData.name" name="name"
+                     placeholder="اكتب اسمك هنا" required>
+            </div>
+            <div class="form-group">
+              <label>رقم الهاتف *</label>
+              <input type="tel" [(ngModel)]="formData.phone" name="phone"
+                     placeholder="01xxxxxxxxx" required>
+            </div>
+            <div class="form-group">
+              <label>الفرع المفضل</label>
+              <select [(ngModel)]="formData.branch" name="branch">
+                <option value="">اختر الفرع...</option>
+                <option *ngFor="let b of branches" [value]="b">فرع {{ b }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>الخدمة المطلوبة</label>
+              <select [(ngModel)]="formData.service" name="service">
+                <option value="">اختر الخدمة...</option>
+                <option *ngFor="let s of services" [value]="s">{{ s }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>رسالة إضافية (اختياري)</label>
+              <textarea [(ngModel)]="formData.message" name="message"
+                        rows="4" placeholder="أي تفاصيل إضافية..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn" [disabled]="loading() || !formData.name || !formData.phone">
+              <span *ngIf="!loading()">📅 احجز الآن</span>
+              <span *ngIf="loading()" class="loading-dots">جارٍ الإرسال</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="success-card" *ngIf="submitted()">
+          <div class="success-icon">🎉</div>
+          <h3>تم استلام طلبك!</h3>
+          <p>شكراً لك! سنتواصل معك في أقرب وقت لتأكيد موعدك.</p>
+          <p class="success-name">{{ formData.name }}</p>
+          <button class="btn-primary" (click)="resetForm()">حجز موعد آخر</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

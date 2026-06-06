@@ -1,0 +1,58 @@
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="container">
+    <h1 class="page-title">فروعنا</h1>
+    <p class="page-desc">5 فروع منتشرة في مناطق مختلفة لتكون دايماً قريبة منك</p>
+  </div>
+</div>
+
+<section class="branches-section">
+  <div class="container">
+    <div class="branches-intro">
+      <div class="intro-stat">
+        <span class="stat-big">5</span>
+        <span>فروع في مصر</span>
+      </div>
+      <div class="intro-phones">
+        <p>📞 للحجز والاستعلام</p>
+        <div class="phones">
+          <a href="tel:01144445635" class="phone-link">01144445635</a>
+          <span>|</span>
+          <a href="tel:01210800200" class="phone-link">01210800200</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="branches-grid">
+      <div class="branch-card" *ngFor="let b of branches" [class.main-branch]="b.isMain">
+        <div class="branch-header">
+          <div class="branch-icon">{{ b.icon }}</div>
+          <div>
+            <div class="branch-name">{{ b.name }}</div>
+            <div class="branch-city">{{ b.city }}</div>
+          </div>
+          <div class="main-badge" *ngIf="b.isMain">رئيسي</div>
+        </div>
+        <div class="branch-info">
+          <div class="info-row">📍 {{ b.desc }}</div>
+          <div class="info-row">⏰ {{ b.hours }}</div>
+          <div class="info-row">📞 {{ b.phone }}</div>
+        </div>
+        <div class="branch-actions">
+          <a [href]="'tel:' + b.phone" class="btn-call">📞 اتصل</a>
+          <a [href]="getMapUrl(b.mapQuery)" target="_blank" class="btn-map">📍 الخريطة</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book-cta">
+  <div class="container">
+    <div class="book-inner">
+      <h2>مش عارف تلاقي أقرب فرع؟</h2>
+      <p>تواصل معنا وهنساعدك تلاقي أقرب فرع ليك وتحجز موعدك</p>
+      <a routerLink="/contact" class="btn-primary">تواصل معنا</a>
+    </div>
+  </div>
+</section>

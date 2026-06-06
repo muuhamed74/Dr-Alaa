@@ -1,0 +1,98 @@
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="container">
+    <h1 class="page-title">عن د. آلاء جلالة</h1>
+    <p class="page-desc">تعرفي أكتر على الدكتورة وتخصصاتها وفلسفتها في العلاج</p>
+  </div>
+</div>
+
+<section class="about-main">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-photo-section">
+        <div class="photo-wrapper">
+          <div class="photo-ring"></div>
+          <div class="doctor-circle">
+            <img src="assets/doctor.png" alt="د. آلاء جلالة" onerror="this.style.display='none'">
+            <div class="photo-fallback">
+              <span>🦋</span>
+              <p>د. آلاء جلالة</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h4>للحجز والاستعلام</h4>
+          <p>📞 01144445635</p>
+          <p>📞 01210800200</p>
+          <a routerLink="/contact" class="btn-primary" style="margin-top: 16px; display: inline-block;">احجز موعد</a>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <div class="about-badge">👩‍⚕️ أخصائية تغذية وعلاج طبيعي</div>
+        <h2>د. آلاء جلالة</h2>
+        <p>
+          د. آلاء جلالة أخصائية متميزة في مجال التغذية العلاجية والعلاج الطبيعي، تجمع بين العلمين لتقديم حلول صحية متكاملة لعملائها.
+        </p>
+        <p>
+          تؤمن الدكتورة بأن إنقاص الوزن وتحسين الصحة ليس مجرد حمية غذائية، بل هو تغيير حقيقي في نمط الحياة يشمل التغذية السليمة والحركة والعلاج الطبيعي معاً.
+        </p>
+        <p>
+          من خلال 5 فروع منتشرة في مناطق مختلفة من مصر، تسعى د. آلاء لتقديم خدماتها المتخصصة لأكبر عدد ممكن من العملاء الراغبين في تحسين صحتهم والوصول لجسم مثالي.
+        </p>
+
+        <div class="about-tags">
+          <span class="tag">تغذية علاجية</span>
+          <span class="tag">علاج طبيعي</span>
+          <span class="tag">إنقاص الوزن</span>
+          <span class="tag">تشكيل الجسم</span>
+          <span class="tag">أنظمة غذائية</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specialties-section">
+  <div class="container">
+    <h2 class="section-title">تخصصات ومميزات</h2>
+    <p class="section-subtitle">ليه تختاري د. آلاء جلالة؟</p>
+    <div class="specialties-grid">
+      <div class="specialty-card" *ngFor="let s of specialties">
+        <div class="sp-icon">{{ s.icon }}</div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy-section">
+  <div class="container">
+    <div class="philosophy-inner">
+      <h2>فلسفتنا في العلاج</h2>
+      <div class="philosophy-grid">
+        <div class="phil-item">
+          <div class="phil-number">01</div>
+          <h4>التقييم الشامل</h4>
+          <p>بنبدأ بتقييم شامل للحالة الصحية وتحليل العوامل المؤثرة في الوزن والصحة</p>
+        </div>
+        <div class="phil-item">
+          <div class="phil-number">02</div>
+          <h4>الخطة المخصصة</h4>
+          <p>بنصمم خطة علاجية وغذائية مخصصة لكل عميل بناءً على احتياجاته وأهدافه</p>
+        </div>
+        <div class="phil-item">
+          <div class="phil-number">03</div>
+          <h4>المتابعة المستمرة</h4>
+          <p>متابعة دورية وتعديل الخطة حسب تقدم العميل لضمان الوصول للهدف</p>
+        </div>
+        <div class="phil-item">
+          <div class="phil-number">04</div>
+          <h4>النتائج المستدامة</h4>
+          <p>تعليم العميل كيف يحافظ على نتائجه لأطول فترة ممكنة بعد انتهاء البرنامج</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

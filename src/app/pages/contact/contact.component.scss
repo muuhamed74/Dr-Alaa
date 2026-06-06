@@ -1,0 +1,201 @@
+.page-header {
+  padding: 160px 0 80px;
+  text-align: center;
+  position: relative;
+  background: var(--gradient-hero);
+  .page-header-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center bottom, rgba(224,64,251,0.2), transparent 70%);
+  }
+  .container { position: relative; z-index: 1; }
+}
+.page-title {
+  font-size: clamp(36px, 5vw, 60px); font-weight: 900; margin-bottom: 16px;
+  background: linear-gradient(135deg, #fff, var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.page-desc { color: var(--text-muted); font-size: 18px; }
+
+.contact-section { padding: 80px 0; }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 60px;
+  align-items: start;
+
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.contact-info {
+  h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  > p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+}
+
+.info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  background: rgba(42, 0, 64, 0.4);
+  border: 1px solid rgba(123, 14, 160, 0.2);
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+
+  &:hover { border-color: rgba(224, 64, 251, 0.4); }
+
+  .ic-icon {
+    font-size: 24px;
+    width: 44px;
+    height: 44px;
+    background: rgba(123, 14, 160, 0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  h4 {
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  a, p {
+    display: block;
+    font-size: 15px;
+    color: var(--text-light);
+    font-weight: 600;
+    margin-bottom: 2px;
+    transition: color 0.3s ease;
+  }
+
+  a:hover { color: var(--accent); }
+}
+
+.booking-form-wrapper {
+  position: sticky;
+  top: 100px;
+}
+
+.form-card {
+  background: rgba(42, 0, 64, 0.5);
+  border: 1px solid rgba(123, 14, 160, 0.3);
+  border-radius: var(--radius);
+  padding: 40px;
+
+  h3 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  > p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 8px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(26, 0, 40, 0.6);
+    border: 1px solid rgba(123, 14, 160, 0.3);
+    border-radius: var(--radius-sm);
+    color: white;
+    font-size: 15px;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.3s ease;
+    outline: none;
+    direction: rtl;
+
+    &:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(224, 64, 251, 0.1);
+    }
+
+    &::placeholder { color: rgba(255,255,255,0.3); }
+  }
+
+  select option { background: #2a0040; color: white; }
+  textarea { resize: vertical; }
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--gradient-main);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 17px;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-glow);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(123, 14, 160, 0.6);
+  }
+
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+.loading-dots::after {
+  content: '...';
+  animation: dots 1s steps(3, end) infinite;
+}
+
+.success-card {
+  background: rgba(42, 0, 64, 0.5);
+  border: 1px solid rgba(224, 64, 251, 0.4);
+  border-radius: var(--radius);
+  padding: 60px 40px;
+  text-align: center;
+
+  .success-icon { font-size: 64px; margin-bottom: 24px; }
+  h3 { font-size: 28px; font-weight: 800; margin-bottom: 16px; }
+  p { color: var(--text-muted); font-size: 16px; margin-bottom: 8px; }
+  .success-name { font-size: 20px; font-weight: 700; color: var(--accent); margin: 16px 0 32px; }
+}
+
+@keyframes dots {
+  0%, 20% { content: '.'; }
+  40% { content: '..'; }
+  60%, 100% { content: '...'; }
+}

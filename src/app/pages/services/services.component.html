@@ -1,0 +1,65 @@
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="container">
+    <h1 class="page-title">خدماتنا</h1>
+    <p class="page-desc">كل اللي بتحتاجه لصحة أفضل وجسم مثالي في مكان واحد</p>
+  </div>
+</div>
+
+<section class="services-main">
+  <div class="container">
+    <div class="services-list">
+      <div class="service-item" *ngFor="let s of services; let i = index" [class.reverse]="i % 2 === 1">
+        <div class="service-content">
+          <div class="service-icon-big" [style.color]="s.color">{{ s.icon }}</div>
+          <h2>{{ s.title }}</h2>
+          <p class="service-short">{{ s.shortDesc }}</p>
+          <ul class="service-features">
+            <li *ngFor="let f of s.features">
+              <span class="check" [style.color]="s.color">✓</span>
+              {{ f }}
+            </li>
+          </ul>
+          <a routerLink="/contact" class="btn-primary" [style.--btn-color]="s.color">احجز الآن ←</a>
+        </div>
+        <div class="service-visual" [style.--visual-color]="s.color">
+          <div class="visual-bg"></div>
+          <div class="visual-icon">{{ s.icon }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process-section">
+  <div class="container">
+    <h2 class="section-title">كيف نعمل معك؟</h2>
+    <p class="section-subtitle">4 خطوات بسيطة للوصول لهدفك</p>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-line"></div>
+        <h4>احجز موعدك</h4>
+        <p>تواصل معنا وحدد موعد مناسب في أقرب فرع</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-line"></div>
+        <h4>التقييم الأولي</h4>
+        <p>تقييم شامل لحالتك الصحية وأهدافك</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-line"></div>
+        <h4>خطتك المخصصة</h4>
+        <p>تصميم برنامج متكامل خصيصاً لك</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-line" style="opacity:0"></div>
+        <h4>متابعة النتائج</h4>
+        <p>متابعة مستمرة حتى تحقيق هدفك</p>
+      </div>
+    </div>
+  </div>
+</section>
